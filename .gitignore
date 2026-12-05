@@ -1,0 +1,15 @@
+# Dependencies & build output (Netlify regenerates these)
+node_modules/
+dist/
+
+# Never commit secrets — the HeyCatch key lives in Netlify's env-var field only
+.env
+.env.*
+# 2FA / recovery codes must NEVER be committed or deployed (move these to Bitwarden)
+twilio_2FA_recovery_code.txt
+*recovery*code*.txt
+*backup*code*.txt
+
+# Misc
+.DS_Store
+*.zip
