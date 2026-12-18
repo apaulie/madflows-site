@@ -286,7 +286,7 @@ function renderPost(a) {
 // SECURITY: publish ONLY these files. Anything else in the folder — secrets,
 // notes, 2FA codes, verification files — is deliberately NOT deployed.
 // Add a new asset here when you intentionally want it on the live site.
-const PUBLISH = ["index.html", "about.html", "privacy.html", "terms.html", "styles.css", "app.js", "demo.mp4", "demo-poster.jpg",
+const PUBLISH = ["index.html", "about.html", "privacy.html", "terms.html", "book.html", "styles.css", "app.js", "demo.mp4", "demo-poster.jpg",
   "robots.txt", "og-image.png", "logo.png",
   // Twilio domain-verification file — public token, must be served at the root
   "b178916ee84822d7a5ad3a5a72a8d59d.html"];
@@ -311,7 +311,8 @@ function writeSitemap(list) {
     ["/about.html", mtime("about.html")],
     ["/blog/", newest || mtime("index.html")],
     ["/privacy.html", mtime("privacy.html")],
-    ["/terms.html", mtime("terms.html")]
+    ["/terms.html", mtime("terms.html")],
+    ["/book.html", mtime("book.html")]
   ];
   const urls = staticPages.map(([loc, lm]) => `  <url><loc>${SITE_URL}${loc}</loc>${lm ? `<lastmod>${lm}</lastmod>` : ""}</url>`);
   list.forEach((a) => {
