@@ -3,112 +3,245 @@
    =========================================================================== */
 (function () {
   "use strict";
-  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---- Shared settings (read once when the script loads) ---------------- */
+  const THEME_STORAGE_KEY = "mf-theme";
+  const NAV_SHADOW_SCROLL_Y = 10;
+  const BACK_TO_TOP_SCROLL_Y = 600;
+  const COPIED_LABEL_MS = 1400;
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ---- Theme toggle (remembers choice) ---------------------------------- */
-  try {
-    var saved = localStorage.getItem("mf-theme");
-    if (saved === "light" || saved === "dark") {
-      document.documentElement.setAttribute("data-theme", saved);
-    }
-  } catch (e) {}
+  applySavedTheme();
 
-  function currentTheme() {
-    var attr = document.documentElement.getAttribute("data-theme");
-    if (attr) return attr;
-    return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  function applySavedTheme() {
+    try {
+      const savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
+
+      if (savedTheme === "light" || savedTheme === "dark") {
+        document.documentElement.setAttribute("data-theme", savedTheme);
+      }
+    } catch (storageError) {
+      // localStorage can be blocked (private mode, strict settings); keep the default theme.
+    }
+  }
+
+  function getCurrentTheme() {
+    const themeAttribute = document.documentElement.getAttribute("data-theme");
+
+    if (themeAttribute) {
+      return themeAttribute;
+    }
+
+    const systemPrefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+
+    if (systemPrefersDark) {
+      return "dark";
+    }
+
+    return "light";
+  }
+
+  function saveTheme(theme) {
+    try {
+      localStorage.setItem(THEME_STORAGE_KEY, theme);
+    } catch (storageError) {
+      // Saving is optional; the theme still applies for this page view.
+    }
   }
 
   /* ---- Run after DOM is ready ------------------------------------------- */
-  function ready(fn) {
-    if (document.readyState !== "loading") fn();
-    else document.addEventListener("DOMContentLoaded", fn);
+  function runWhenDomReady(callback) {
+    if (document.readyState !== "loading") {
+      callback();
+    } else {
+      document.addEventListener("DOMContentLoaded", callback);
+    }
   }
 
-  ready(function () {
-    /* Sticky nav: add shadow/background once scrolled */
-    var nav = document.querySelector(".nav");
-    function onScroll() {
-      if (nav) nav.classList.toggle("scrolled", window.scrollY > 10);
-      var top = document.querySelector(".to-top");
-      if (top) top.classList.toggle("show", window.scrollY > 600);
-    }
-    window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
+  runWhenDomReady(function () {
+    setUpScrollEffects();
+    setUpMobileMenu();
+    setUpThemeToggleButton();
+    setUpBackToTopButton();
+    setUpScrollReveal();
+    setUpCopyButtons();
+  });
 
-    /* Mobile hamburger menu */
-    var burger = document.querySelector(".hamburger");
-    var links = document.querySelector(".nav-links");
-    if (burger && links) {
-      burger.addEventListener("click", function () {
-        var open = links.classList.toggle("open");
-        burger.setAttribute("aria-expanded", open ? "true" : "false");
+  /* ---- Sticky nav shadow and back-to-top visibility --------------------- */
+  function setUpScrollEffects() {
+    const nav = document.querySelector(".nav");
+    const backToTopButton = document.querySelector(".to-top");
+
+    function updateOnScroll() {
+      if (nav) {
+        nav.classList.toggle("scrolled", window.scrollY > NAV_SHADOW_SCROLL_Y);
+      }
+
+      if (backToTopButton) {
+        backToTopButton.classList.toggle("show", window.scrollY > BACK_TO_TOP_SCROLL_Y);
+      }
+    }
+
+    window.addEventListener("scroll", updateOnScroll, { passive: true });
+    updateOnScroll();
+  }
+
+  /* ---- Mobile hamburger menu -------------------------------------------- */
+  function setUpMobileMenu() {
+    const hamburgerButton = document.querySelector(".hamburger");
+    const navLinks = document.querySelector(".nav-links");
+
+    if (!hamburgerButton || !navLinks) {
+      return;
+    }
+
+    hamburgerButton.addEventListener("click", function () {
+      const menuIsOpen = navLinks.classList.toggle("open");
+
+      hamburgerButton.setAttribute("aria-expanded", String(menuIsOpen));
+    });
+
+    // Close the menu when a link is tapped.
+    navLinks.addEventListener("click", function (clickEvent) {
+      if (clickEvent.target.tagName === "A") {
+        navLinks.classList.remove("open");
+        hamburgerButton.setAttribute("aria-expanded", "false");
+      }
+    });
+  }
+
+  /* ---- Theme toggle button ---------------------------------------------- */
+  function setUpThemeToggleButton() {
+    const themeToggleButton = document.querySelector("[data-theme-toggle]");
+
+    if (!themeToggleButton) {
+      return;
+    }
+
+    themeToggleButton.addEventListener("click", function () {
+      let nextTheme = "dark";
+
+      if (getCurrentTheme() === "dark") {
+        nextTheme = "light";
+      }
+
+      document.documentElement.setAttribute("data-theme", nextTheme);
+      saveTheme(nextTheme);
+
+      let themeAfterNextClick = "dark";
+
+      if (nextTheme === "dark") {
+        themeAfterNextClick = "light";
+      }
+
+      themeToggleButton.setAttribute("aria-label", "Switch to " + themeAfterNextClick + " mode");
+    });
+  }
+
+  /* ---- Back-to-top button ----------------------------------------------- */
+  function setUpBackToTopButton() {
+    const backToTopButton = document.querySelector(".to-top");
+
+    if (!backToTopButton) {
+      return;
+    }
+
+    backToTopButton.addEventListener("click", function () {
+      let scrollBehavior = "smooth";
+
+      if (prefersReducedMotion) {
+        scrollBehavior = "auto";
+      }
+
+      window.scrollTo({ top: 0, behavior: scrollBehavior });
+    });
+  }
+
+  /* ---- Scroll-reveal with IntersectionObserver (progressive enhancement) */
+  function setUpScrollReveal() {
+    const revealElements = Array.prototype.slice.call(document.querySelectorAll(".reveal"));
+    const canObserve = "IntersectionObserver" in window;
+
+    if (prefersReducedMotion || !canObserve) {
+      revealElements.forEach(function (element) {
+        element.classList.add("in");
       });
-      // Close the menu when a link is tapped
-      links.addEventListener("click", function (e) {
-        if (e.target.tagName === "A") {
-          links.classList.remove("open");
-          burger.setAttribute("aria-expanded", "false");
+
+      return;
+    }
+
+    const revealObserver = new IntersectionObserver(revealVisibleElements, {
+      threshold: 0.12,
+      rootMargin: "0px 0px -8% 0px",
+    });
+
+    function revealVisibleElements(entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in");
+          revealObserver.unobserve(entry.target);
         }
       });
     }
 
-    /* Theme toggle button */
-    var themeBtn = document.querySelector("[data-theme-toggle]");
-    if (themeBtn) {
-      themeBtn.addEventListener("click", function () {
-        var next = currentTheme() === "dark" ? "light" : "dark";
-        document.documentElement.setAttribute("data-theme", next);
-        try { localStorage.setItem("mf-theme", next); } catch (e) {}
-        themeBtn.setAttribute("aria-label", "Switch to " + (next === "dark" ? "light" : "dark") + " mode");
-      });
-    }
+    revealElements.forEach(function (element) {
+      revealObserver.observe(element);
+    });
+  }
 
-    /* Back-to-top */
-    var toTop = document.querySelector(".to-top");
-    if (toTop) {
-      toTop.addEventListener("click", function () {
-        window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
-      });
-    }
-
-    /* Scroll-reveal with IntersectionObserver (progressive enhancement) */
-    var revealEls = [].slice.call(document.querySelectorAll(".reveal"));
-    if (reduceMotion || !("IntersectionObserver" in window)) {
-      revealEls.forEach(function (el) { el.classList.add("in"); });
-    } else {
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("in");
-            io.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
-      revealEls.forEach(function (el) { io.observe(el); });
-    }
-
-    /* Copy-to-clipboard buttons */
-    document.querySelectorAll(".copybtn").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        var el = document.getElementById(btn.getAttribute("data-copy"));
-        if (!el) return;
-        var text = el.textContent.trim();
-        var done = function () {
-          var o = btn.textContent;
-          btn.textContent = "Copied ✓";
-          setTimeout(function () { btn.textContent = o; }, 1400);
-        };
-        var fallback = function () {
-          try {
-            var r = document.createRange(); r.selectNodeContents(el);
-            var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); done();
-          } catch (e) {}
-        };
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(done).catch(fallback);
-        } else { fallback(); }
+  /* ---- Copy-to-clipboard buttons ---------------------------------------- */
+  function setUpCopyButtons() {
+    document.querySelectorAll(".copybtn").forEach(function (copyButton) {
+      copyButton.addEventListener("click", function () {
+        copyTargetText(copyButton);
       });
     });
-  });
+  }
+
+  function copyTargetText(copyButton) {
+    const targetId = copyButton.getAttribute("data-copy");
+    const targetElement = document.getElementById(targetId);
+
+    if (!targetElement) {
+      return;
+    }
+
+    const textToCopy = targetElement.textContent.trim();
+
+    function showCopiedLabel() {
+      const originalLabel = copyButton.textContent;
+
+      copyButton.textContent = "Copied ✓";
+
+      setTimeout(function () {
+        copyButton.textContent = originalLabel;
+      }, COPIED_LABEL_MS);
+    }
+
+    // Without the Clipboard API, select the text so the visitor can copy it by hand.
+    function selectTextAsFallback() {
+      try {
+        const textRange = document.createRange();
+
+        textRange.selectNodeContents(targetElement);
+
+        const selection = window.getSelection();
+
+        selection.removeAllRanges();
+        selection.addRange(textRange);
+        showCopiedLabel();
+      } catch (selectionError) {
+        // Selecting text is a best-effort fallback; do nothing if it fails.
+      }
+    }
+
+    const clipboardIsAvailable = navigator.clipboard && navigator.clipboard.writeText;
+
+    if (clipboardIsAvailable) {
+      navigator.clipboard.writeText(textToCopy).then(showCopiedLabel).catch(selectTextAsFallback);
+    } else {
+      selectTextAsFallback();
+    }
+  }
 })();

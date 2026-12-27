@@ -1,229 +1,434 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Missed-call text-back for Madison, WI contractors | MadFlows</title>
-<meta name="description" content="Missed-call text-back and workflow automation for Madison, WI contractors. MadFlows texts your missed callers back so leads don't go to the next company.">
-<meta property="og:title" content="MadFlows — Catch every call. Keep every job.">
-<meta property="og:description" content="When you're on a job and miss a call, MadFlows texts the caller back automatically so the lead doesn't walk to the next company.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://madflowshq.com/">
-<meta property="og:image" content="https://madflowshq.com/og-image.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="MadFlows — Catch every call. Keep every job.">
-<meta name="twitter:description" content="When you're on a job and miss a call, MadFlows texts the caller back automatically so the lead doesn't walk to the next company.">
-<meta name="twitter:image" content="https://madflowshq.com/og-image.png">
-<link rel="canonical" href="https://madflowshq.com/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect x='14' y='20' width='92' height='64' rx='20' fill='%230F766E'/%3E%3Cpath d='M36 80 L36 104 L60 82 Z' fill='%230F766E'/%3E%3Crect x='30' y='40' width='62' height='9' rx='4.5' fill='white'/%3E%3Crect x='30' y='56' width='44' height='9' rx='4.5' fill='white'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="styles.css">
-<!-- HeyCatch analytics -->
-<script type="module">
-  import { analytics } from 'https://esm.sh/@heycatch/sdk@0.8.5';
-  analytics.init({
-    projectKey: 'hck_pk_84VkHd1SCjPUVmmF7UL_I6XjiFCsPKoD',
-    requestBatching: false,
-    install: { framework: 'web', agent: 'claude-code' }
-  });
-</script>
-<!-- Organization + LocalBusiness (ProfessionalService) + Service schema → tells Google MadFlows serves Madison, WI and Dane County. -->
-<script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":["Organization","ProfessionalService"],"@id":"https://madflowshq.com/#org","name":"MadFlows","url":"https://madflowshq.com/","logo":"https://madflowshq.com/logo.png","image":"https://madflowshq.com/og-image.png","description":"Missed-call text-back and workflow automation for contractors and local trades in Madison, WI and the surrounding Dane County area.","telephone":"+1-608-250-0750","email":"Paulie@MadFlowsHQ.com","address":{"@type":"PostalAddress","addressLocality":"Madison","addressRegion":"WI","addressCountry":"US"},"areaServed":[{"@type":"City","name":"Madison","containedInPlace":{"@type":"State","name":"Wisconsin"}},{"@type":"AdministrativeArea","name":"Dane County, Wisconsin"}],"knowsAbout":["Missed-call text-back","Workflow automation","Lead capture","SMS automation for contractors"],"sameAs":["https://www.facebook.com/madflows608","https://www.instagram.com/madflows608","https://x.com/madflows608"]},{"@type":"WebSite","@id":"https://madflowshq.com/#website","url":"https://madflowshq.com/","name":"MadFlows","publisher":{"@id":"https://madflowshq.com/#org"}},{"@type":"Service","@id":"https://madflowshq.com/#service-missedcall","serviceType":"Missed-call text-back","name":"Missed-call text-back for contractors","provider":{"@id":"https://madflowshq.com/#org"},"areaServed":{"@type":"City","name":"Madison, WI"},"description":"Automatically texts missed callers back so contractors keep the lead instead of losing it to the next company."}]}
-</script>
-</head>
-<body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Missed-call text-back for Madison, WI contractors | MadFlows</title>
+    <meta
+      name="description"
+      content="Missed-call text-back and workflow automation for Madison, WI contractors. MadFlows texts your missed callers back so leads don't go to the next company."
+    />
+    <meta property="og:title" content="MadFlows — Catch every call. Keep every job." />
+    <meta
+      property="og:description"
+      content="When you're on a job and miss a call, MadFlows texts the caller back automatically so the lead doesn't walk to the next company."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://madflowshq.com/" />
+    <meta property="og:image" content="https://madflowshq.com/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="MadFlows — Catch every call. Keep every job." />
+    <meta
+      name="twitter:description"
+      content="When you're on a job and miss a call, MadFlows texts the caller back automatically so the lead doesn't walk to the next company."
+    />
+    <meta name="twitter:image" content="https://madflowshq.com/og-image.png" />
+    <link rel="canonical" href="https://madflowshq.com/" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect x='14' y='20' width='92' height='64' rx='20' fill='%230F766E'/%3E%3Cpath d='M36 80 L36 104 L60 82 Z' fill='%230F766E'/%3E%3Crect x='30' y='40' width='62' height='9' rx='4.5' fill='white'/%3E%3Crect x='30' y='56' width='44' height='9' rx='4.5' fill='white'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Hanken+Grotesk:wght@400;500;600;700&display=swap"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <!-- HeyCatch analytics -->
+    <script type="module">
+      import { analytics } from "https://esm.sh/@heycatch/sdk@0.8.5";
+      analytics.init({
+        projectKey: "hck_pk_84VkHd1SCjPUVmmF7UL_I6XjiFCsPKoD",
+        requestBatching: false,
+        install: { framework: "web", agent: "claude-code" },
+      });
+    </script>
+    <!-- Organization + LocalBusiness (ProfessionalService) + Service schema → tells Google MadFlows serves Madison, WI and Dane County. -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": ["Organization", "ProfessionalService"],
+            "@id": "https://madflowshq.com/#org",
+            "name": "MadFlows",
+            "url": "https://madflowshq.com/",
+            "logo": "https://madflowshq.com/logo.png",
+            "image": "https://madflowshq.com/og-image.png",
+            "description": "Missed-call text-back and workflow automation for contractors and local trades in Madison, WI and the surrounding Dane County area.",
+            "telephone": "+1-608-250-0750",
+            "email": "Paulie@MadFlowsHQ.com",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Madison",
+              "addressRegion": "WI",
+              "addressCountry": "US"
+            },
+            "areaServed": [
+              {
+                "@type": "City",
+                "name": "Madison",
+                "containedInPlace": { "@type": "State", "name": "Wisconsin" }
+              },
+              { "@type": "AdministrativeArea", "name": "Dane County, Wisconsin" }
+            ],
+            "knowsAbout": [
+              "Missed-call text-back",
+              "Workflow automation",
+              "Lead capture",
+              "SMS automation for contractors"
+            ],
+            "sameAs": [
+              "https://www.facebook.com/madflows608",
+              "https://www.instagram.com/madflows608",
+              "https://x.com/madflows608"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://madflowshq.com/#website",
+            "url": "https://madflowshq.com/",
+            "name": "MadFlows",
+            "publisher": { "@id": "https://madflowshq.com/#org" }
+          },
+          {
+            "@type": "Service",
+            "@id": "https://madflowshq.com/#service-missedcall",
+            "serviceType": "Missed-call text-back",
+            "name": "Missed-call text-back for contractors",
+            "provider": { "@id": "https://madflowshq.com/#org" },
+            "areaServed": { "@type": "City", "name": "Madison, WI" },
+            "description": "Automatically texts missed callers back so contractors keep the lead instead of losing it to the next company."
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <div class="band-teal">
+      <!-- Sticky nav -->
+      <nav class="nav">
+        <div class="wrap">
+          <a class="logo" href="#top" aria-label="MadFlows home">
+            <svg viewBox="0 0 120 120" width="30" height="30" aria-hidden="true">
+              <rect x="14" y="20" width="92" height="64" rx="20" fill="#fff" />
+              <path d="M36 80 L36 104 L60 82 Z" fill="#fff" />
+              <rect x="30" y="40" width="62" height="9" rx="4.5" fill="#0F766E" />
+              <rect x="30" y="56" width="44" height="9" rx="4.5" fill="#0F766E" />
+            </svg>
+            MadFlows
+          </a>
+          <div class="nav-links" id="navLinks">
+            <a href="#demo">Demo</a>
+            <a href="#how">How it works</a>
+            <a href="#automate">What else</a>
+            <a href="/blog/">Blog</a>
+            <a href="#start">Contact</a>
+          </div>
+          <div class="nav-actions">
+            <button
+              class="icon-btn"
+              data-theme-toggle
+              aria-label="Toggle dark mode"
+              title="Toggle dark mode"
+            >
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                aria-hidden="true"
+              >
+                <path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z" />
+              </svg>
+            </button>
+            <a
+              class="btn btn-white"
+              href="https://calendly.com/madflows608/madflowsintro"
+              target="_blank"
+              rel="noopener"
+              >Start free</a
+            >
+            <button
+              class="icon-btn hamburger"
+              aria-label="Open menu"
+              aria-expanded="false"
+              aria-controls="navLinks"
+            >
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                aria-hidden="true"
+              >
+                <path d="M4 7h16M4 12h16M4 17h16" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </nav>
 
-<div class="band-teal">
-  <!-- Sticky nav -->
-  <nav class="nav">
-    <div class="wrap">
-      <a class="logo" href="#top" aria-label="MadFlows home">
-        <svg viewBox="0 0 120 120" width="30" height="30" aria-hidden="true">
-          <rect x="14" y="20" width="92" height="64" rx="20" fill="#fff"/>
-          <path d="M36 80 L36 104 L60 82 Z" fill="#fff"/>
-          <rect x="30" y="40" width="62" height="9" rx="4.5" fill="#0F766E"/>
-          <rect x="30" y="56" width="44" height="9" rx="4.5" fill="#0F766E"/>
-        </svg>
-        MadFlows
-      </a>
-      <div class="nav-links" id="navLinks">
-        <a href="#demo">Demo</a>
-        <a href="#how">How it works</a>
-        <a href="#automate">What else</a>
-        <a href="/blog/">Blog</a>
-        <a href="#start">Contact</a>
-      </div>
-      <div class="nav-actions">
-        <button class="icon-btn" data-theme-toggle aria-label="Toggle dark mode" title="Toggle dark mode">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>
-        </button>
-        <a class="btn btn-white" href="https://calendly.com/madflows608/madflowsintro" target="_blank" rel="noopener">Start free</a>
-        <button class="icon-btn hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-        </button>
+      <!-- Hero -->
+      <div class="wrap" id="top">
+        <div class="hero">
+          <p class="eyebrow reveal">Workflow automation for Madison-area contractors</p>
+          <h1 class="reveal" data-delay="1">The jobs you miss cost you the most.</h1>
+          <p class="lede reveal" data-delay="2">
+            When a call comes in and you're on a job, that customer just dials the next company —
+            and the estimate's gone. MadFlows texts every missed caller back instantly, logs the
+            lead, and takes the rest of the back-office busywork off your plate.
+          </p>
+          <div class="cta-row reveal" data-delay="3">
+            <a class="btn btn-white" href="#demo">Watch the 18-sec demo</a>
+            <a
+              class="btn btn-ghost"
+              href="https://calendly.com/madflows608/madflowsintro"
+              target="_blank"
+              rel="noopener"
+              >Start free — 2 weeks</a
+            >
+          </div>
+          <p class="micro reveal" data-delay="3">One saved job pays for a year.</p>
+        </div>
       </div>
     </div>
-  </nav>
 
-  <!-- Hero -->
-  <div class="wrap" id="top">
-    <div class="hero">
-      <p class="eyebrow reveal">Workflow automation for Madison-area contractors</p>
-      <h1 class="reveal" data-delay="1">The jobs you miss cost you the most.</h1>
-      <p class="lede reveal" data-delay="2">When a call comes in and you're on a job, that customer just dials the next company — and the estimate's gone. MadFlows texts every missed caller back instantly, logs the lead, and takes the rest of the back-office busywork off your plate.</p>
-      <div class="cta-row reveal" data-delay="3">
-        <a class="btn btn-white" href="#demo">Watch the 18-sec demo</a>
-        <a class="btn btn-ghost" href="https://calendly.com/madflows608/madflowsintro" target="_blank" rel="noopener">Start free — 2 weeks</a>
+    <!-- Demo -->
+    <section id="demo">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <p class="eyebrow">See it work</p>
+          <h2>18 seconds. Watch it catch a lead.</h2>
+        </div>
+        <div class="videocard reveal" data-delay="1">
+          <video controls playsinline preload="metadata" poster="demo-poster.jpg">
+            <source src="demo.mp4" type="video/mp4" />
+            Your browser can't play this video.
+          </video>
+        </div>
+        <p class="caption reveal" data-delay="1">
+          A customer calls, nobody can pick up — and seconds later they get a text back from the
+          business, so the job stays yours instead of going to the next company.
+        </p>
       </div>
-      <p class="micro reveal" data-delay="3">One saved job pays for a year.</p>
-    </div>
-  </div>
-</div>
-
-<!-- Demo -->
-<section id="demo">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <p class="eyebrow">See it work</p>
-      <h2>18 seconds. Watch it catch a lead.</h2>
-    </div>
-    <div class="videocard reveal" data-delay="1">
-      <video controls playsinline preload="metadata" poster="demo-poster.jpg">
-        <source src="demo.mp4" type="video/mp4">
-        Your browser can't play this video.
-      </video>
-    </div>
-    <p class="caption reveal" data-delay="1">A customer calls, nobody can pick up — and seconds later they get a text back from the business, so the job stays yours instead of going to the next company.</p>
-  </div>
-</section>
-
-<!-- How it works -->
-<section class="more" id="how">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <p class="eyebrow">How it works</p>
-      <h2>Three steps. Nothing for you to run.</h2>
-    </div>
-    <div class="steps">
-      <div class="step reveal" data-delay="1">
-        <div class="num">1</div>
-        <h3>The call comes in — and you can't take it.</h3>
-        <p>You're under a sink, up on a roof, or driving to the next job. It happens all day, every day.</p>
-      </div>
-      <div class="step reveal" data-delay="2">
-        <div class="num">2</div>
-        <h3>MadFlows texts the caller back, instantly.</h3>
-        <p>From your number: "Sorry we missed you — what can we help with?" The customer keeps talking to <em>you</em>, not the next guy on their list.</p>
-      </div>
-      <div class="step reveal" data-delay="3">
-        <div class="num">3</div>
-        <h3>It's logged, and you get the heads-up.</h3>
-        <p>Every caller lands in one place and you're alerted right away, so you can follow up while the lead is still hot.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Beyond -->
-<section id="automate">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <p class="eyebrow">Beyond missed calls</p>
-      <h2>It doesn't stop at the phone.</h2>
-      <p class="lead">Missed-call text-back is where we start. From there, MadFlows automates the admin that eats your evenings — set up once, running quietly in the background:</p>
-    </div>
-    <div class="chips">
-      <span class="chip reveal"><span class="dot"></span>Lead capture &amp; logging</span>
-      <span class="chip reveal" data-delay="1"><span class="dot"></span>Instant new-lead alerts</span>
-      <span class="chip reveal" data-delay="1"><span class="dot"></span>Follow-up reminders</span>
-      <span class="chip reveal" data-delay="2"><span class="dot"></span>Review requests after the job</span>
-      <span class="chip reveal" data-delay="2"><span class="dot"></span>Appointment nudges</span>
-      <span class="chip reveal" data-delay="3"><span class="dot"></span>No-answer recovery</span>
-    </div>
-    <p class="closer reveal" data-delay="1">You stay on the tools. The busywork runs itself.</p>
-  </div>
-</section>
-
-<!-- Offer -->
-<div class="band-teal">
-  <div class="wrap">
-    <section class="offer" id="offer" style="padding-block:clamp(44px,7vw,78px)">
-      <p class="eyebrow reveal" style="color:var(--on-teal-soft)">The deal</p>
-      <h2 class="reveal" data-delay="1">Try it free for two weeks.</h2>
-      <p class="reveal" data-delay="2">I set the whole thing up for you — you don't touch a thing. If it catches you even one job in those two weeks, we talk about keeping it. If it doesn't, no harm and no cost. That's the deal.</p>
-      <p class="micro reveal" data-delay="2">No contract. No app to learn. Cancel anytime.</p>
-      <a class="btn btn-white reveal" data-delay="3" href="https://calendly.com/madflows608/madflowsintro" target="_blank" rel="noopener">Start your free trial</a>
     </section>
-  </div>
-</div>
 
-<!-- Contact -->
-<section id="start">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <p class="eyebrow">Get started</p>
-      <h2>Ready, or just curious?</h2>
-      <p class="lead">Tell me your trade and I'll show you exactly how it'd work for your business. No pressure, no pitch you didn't ask for.</p>
-      <p class="lead" style="margin-top:10px">New here? <a href="/about.html" style="color:var(--teal);font-weight:600">See who's behind MadFlows</a>.</p>
-      <p class="lead" style="margin-top:10px">Based in Madison, WI — serving Dane County and the surrounding trades.</p>
+    <!-- How it works -->
+    <section class="more" id="how">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <p class="eyebrow">How it works</p>
+          <h2>Three steps. Nothing for you to run.</h2>
+        </div>
+        <div class="steps">
+          <div class="step reveal" data-delay="1">
+            <div class="num">1</div>
+            <h3>The call comes in — and you can't take it.</h3>
+            <p>
+              You're under a sink, up on a roof, or driving to the next job. It happens all day,
+              every day.
+            </p>
+          </div>
+          <div class="step reveal" data-delay="2">
+            <div class="num">2</div>
+            <h3>MadFlows texts the caller back, instantly.</h3>
+            <p>
+              From your number: "Sorry we missed you — what can we help with?" The customer keeps
+              talking to <em>you</em>, not the next guy on their list.
+            </p>
+          </div>
+          <div class="step reveal" data-delay="3">
+            <div class="num">3</div>
+            <h3>It's logged, and you get the heads-up.</h3>
+            <p>
+              Every caller lands in one place and you're alerted right away, so you can follow up
+              while the lead is still hot.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Beyond -->
+    <section id="automate">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <p class="eyebrow">Beyond missed calls</p>
+          <h2>It doesn't stop at the phone.</h2>
+          <p class="lead">
+            Missed-call text-back is where we start. From there, MadFlows automates the admin that
+            eats your evenings — set up once, running quietly in the background:
+          </p>
+        </div>
+        <div class="chips">
+          <span class="chip reveal"><span class="dot"></span>Lead capture &amp; logging</span>
+          <span class="chip reveal" data-delay="1"
+            ><span class="dot"></span>Instant new-lead alerts</span
+          >
+          <span class="chip reveal" data-delay="1"
+            ><span class="dot"></span>Follow-up reminders</span
+          >
+          <span class="chip reveal" data-delay="2"
+            ><span class="dot"></span>Review requests after the job</span
+          >
+          <span class="chip reveal" data-delay="2"
+            ><span class="dot"></span>Appointment nudges</span
+          >
+          <span class="chip reveal" data-delay="3"
+            ><span class="dot"></span>No-answer recovery</span
+          >
+        </div>
+        <p class="closer reveal" data-delay="1">You stay on the tools. The busywork runs itself.</p>
+      </div>
+    </section>
+
+    <!-- Offer -->
+    <div class="band-teal">
+      <div class="wrap">
+        <section class="offer" id="offer" style="padding-block: clamp(44px, 7vw, 78px)">
+          <p class="eyebrow reveal" style="color: var(--on-teal-soft)">The deal</p>
+          <h2 class="reveal" data-delay="1">Try it free for two weeks.</h2>
+          <p class="reveal" data-delay="2">
+            I set the whole thing up for you — you don't touch a thing. If it catches you even one
+            job in those two weeks, we talk about keeping it. If it doesn't, no harm and no cost.
+            That's the deal.
+          </p>
+          <p class="micro reveal" data-delay="2">No contract. No app to learn. Cancel anytime.</p>
+          <a
+            class="btn btn-white reveal"
+            data-delay="3"
+            href="https://calendly.com/madflows608/madflowsintro"
+            target="_blank"
+            rel="noopener"
+            >Start your free trial</a
+          >
+        </section>
+      </div>
     </div>
-    <div class="contact-card reveal" data-delay="1">
-      <div class="field">
-        <span class="l"><span class="lbl">Email</span><span class="val"><a id="v-email" href="mailto:Paulie@MadFlowsHQ.com">Paulie@MadFlowsHQ.com</a></span></span>
-        <button class="copybtn" data-copy="v-email">Copy</button>
-      </div>
-      <div class="field">
-        <span class="l"><span class="lbl">Call</span><span class="val"><a id="v-call" href="tel:+16082500750">(608) 250-0750</a></span></span>
-        <button class="copybtn" data-copy="v-call">Copy</button>
-      </div>
-      <div class="field">
-        <span class="l"><span class="lbl">Text</span><span class="val"><a id="v-text" href="tel:+16085971055">(608) 597-1055</a></span></span>
-        <button class="copybtn" data-copy="v-text">Copy</button>
-      </div>
-      <a class="btn btn-teal" href="https://calendly.com/madflows608/madflowsintro" target="_blank" rel="noopener" style="justify-content:center">Book a 15-min intro call</a>
-      <div class="socials">
-        <a class="social" href="https://www.facebook.com/madflows608" target="_blank" rel="noopener">Facebook</a>
-        <a class="social" href="https://www.instagram.com/madflows608" target="_blank" rel="noopener">Instagram</a>
-      </div>
-      <p class="disclaimer">By calling or texting, you agree to receive SMS replies from MadFlows about your inquiry. Message frequency varies; message &amp; data rates may apply. Reply STOP to opt out, HELP for help. See our <a href="privacy.html">Privacy Policy</a> and <a href="terms.html">Terms</a>.</p>
-    </div>
-  </div>
-</section>
 
-<!-- Footer -->
-<footer class="site">
-  <div class="wrap">
-    <div class="inner">
-      <div>
-        <span class="flogo">
-          <svg viewBox="0 0 120 120" width="26" height="26" aria-hidden="true">
-            <rect x="14" y="20" width="92" height="64" rx="20" fill="var(--teal)"/>
-            <path d="M36 80 L36 104 L60 82 Z" fill="var(--teal)"/>
-            <rect x="30" y="40" width="62" height="9" rx="4.5" fill="#fff"/>
-            <rect x="30" y="56" width="44" height="9" rx="4.5" fill="#fff"/>
-          </svg>
-          Mad<span style="color:var(--teal)">Flows</span>
-        </span>
-        <p class="tag">Workflow automation for Madison, WI contractors. Operated by A. L. Paul-Emile.</p>
+    <!-- Contact -->
+    <section id="start">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <p class="eyebrow">Get started</p>
+          <h2>Ready, or just curious?</h2>
+          <p class="lead">
+            Tell me your trade and I'll show you exactly how it'd work for your business. No
+            pressure, no pitch you didn't ask for.
+          </p>
+          <p class="lead" style="margin-top: 10px">
+            New here?
+            <a href="/about.html" style="color: var(--teal); font-weight: 600"
+              >See who's behind MadFlows</a
+            >.
+          </p>
+          <p class="lead" style="margin-top: 10px">
+            Based in Madison, WI — serving Dane County and the surrounding trades.
+          </p>
+        </div>
+        <div class="contact-card reveal" data-delay="1">
+          <div class="field">
+            <span class="l"
+              ><span class="lbl">Email</span
+              ><span class="val"
+                ><a id="v-email" href="mailto:Paulie@MadFlowsHQ.com">Paulie@MadFlowsHQ.com</a></span
+              ></span
+            >
+            <button class="copybtn" data-copy="v-email">Copy</button>
+          </div>
+          <div class="field">
+            <span class="l"
+              ><span class="lbl">Call</span
+              ><span class="val"
+                ><a id="v-call" href="tel:+16082500750">(608) 250-0750</a></span
+              ></span
+            >
+            <button class="copybtn" data-copy="v-call">Copy</button>
+          </div>
+          <div class="field">
+            <span class="l"
+              ><span class="lbl">Text</span
+              ><span class="val"
+                ><a id="v-text" href="tel:+16085971055">(608) 597-1055</a></span
+              ></span
+            >
+            <button class="copybtn" data-copy="v-text">Copy</button>
+          </div>
+          <a
+            class="btn btn-teal"
+            href="https://calendly.com/madflows608/madflowsintro"
+            target="_blank"
+            rel="noopener"
+            style="justify-content: center"
+            >Book a 15-min intro call</a
+          >
+          <div class="socials">
+            <a
+              class="social"
+              href="https://www.facebook.com/madflows608"
+              target="_blank"
+              rel="noopener"
+              >Facebook</a
+            >
+            <a
+              class="social"
+              href="https://www.instagram.com/madflows608"
+              target="_blank"
+              rel="noopener"
+              >Instagram</a
+            >
+          </div>
+          <p class="disclaimer">
+            By calling or texting, you agree to receive SMS replies from MadFlows about your
+            inquiry. Message frequency varies; message &amp; data rates may apply. Reply STOP to opt
+            out, HELP for help. See our <a href="privacy.html">Privacy Policy</a> and
+            <a href="terms.html">Terms</a>.
+          </p>
+        </div>
       </div>
-      <div class="flinks">
-        <a class="flink" href="/about.html">About</a>
-        <a class="flink" href="/#start">Contact</a>
-        <a class="flink" href="privacy.html">Privacy Policy</a>
-        <a class="flink" href="terms.html">Terms</a>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site">
+      <div class="wrap">
+        <div class="inner">
+          <div>
+            <span class="flogo">
+              <svg viewBox="0 0 120 120" width="26" height="26" aria-hidden="true">
+                <rect x="14" y="20" width="92" height="64" rx="20" fill="var(--teal)" />
+                <path d="M36 80 L36 104 L60 82 Z" fill="var(--teal)" />
+                <rect x="30" y="40" width="62" height="9" rx="4.5" fill="#fff" />
+                <rect x="30" y="56" width="44" height="9" rx="4.5" fill="#fff" />
+              </svg>
+              Mad<span style="color: var(--teal)">Flows</span>
+            </span>
+            <p class="tag">
+              Workflow automation for Madison, WI contractors. Operated by A. L. Paul-Emile.
+            </p>
+          </div>
+          <div class="flinks">
+            <a class="flink" href="/about.html">About</a>
+            <a class="flink" href="/#start">Contact</a>
+            <a class="flink" href="privacy.html">Privacy Policy</a>
+            <a class="flink" href="terms.html">Terms</a>
+          </div>
+          <div class="copy">© 2026 MadFlows LLC DBA MadFlows</div>
+        </div>
       </div>
-      <div class="copy">© 2026 MadFlows LLC DBA MadFlows</div>
-    </div>
-  </div>
-</footer>
+    </footer>
 
-<button class="to-top" aria-label="Back to top" title="Back to top">↑</button>
+    <button class="to-top" aria-label="Back to top" title="Back to top">↑</button>
 
-<script src="app.js"></script>
-</body>
+    <script src="app.js"></script>
+  </body>
 </html>
