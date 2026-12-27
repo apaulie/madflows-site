@@ -1,0 +1,23 @@
+# Build output
+dist/
+node_modules/
+
+# Blog post content (Markdown) — formatted by hand, not by Prettier
+posts/
+*.md
+
+# Files that must stay byte-for-byte as they are
+package-lock.json
+b178916ee84822d7a5ad3a5a72a8d59d.html
+robots.txt
+netlify.toml
+
+# Binaries
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.webp
+*.ico
+*.mp4
+*.zip
