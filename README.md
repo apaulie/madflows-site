@@ -31,7 +31,7 @@ text-back system itself.
 
 - The HeyCatch API key is read from an environment variable at build time only and is never
   written into a page.
-- The build publishes only an explicit list of files (`PUBLISH` in `build.js`), so notes or
+- The build publishes only an explicit list of files (`PUBLISHED_FILES` in `build.js`), so notes or
   stray files in the repo never reach the live site.
 - Blog HTML is sanitized with DOMPurify before it's written.
 - Security headers on every response (HSTS, nosniff, frame denial, referrer policy), with a
