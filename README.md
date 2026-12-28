@@ -5,6 +5,10 @@ in the Madison, WI area. When a contractor misses a call on a job, the service t
 back so the lead doesn't go to the next company. This repo is the public website and blog, not the
 text-back system itself.
 
+| Light theme | Dark theme |
+| --- | --- |
+| ![Landing page, light theme](docs/screenshots/home-light.png) | ![Landing page, dark theme](docs/screenshots/home-dark.png) |
+
 ## What it does
 
 - **Landing page** that explains the service, with a demo video.
@@ -27,7 +31,7 @@ text-back system itself.
 
 - The HeyCatch API key is read from an environment variable at build time only and is never
   written into a page.
-- The build publishes only an explicit list of files (`PUBLISH` in `build.js`), so notes or
+- The build publishes only an explicit list of files (`PUBLISHED_FILES` in `build.js`), so notes or
   stray files in the repo never reach the live site.
 - Blog HTML is sanitized with DOMPurify before it's written.
 - Security headers on every response (HSTS, nosniff, frame denial, referrer policy), with a
@@ -41,6 +45,14 @@ Requires Node.js 20 or later.
 ```bash
 npm install
 HEYCATCH_API_KEY=your_key node build.js   # the key is optional; without it, only posts/ are built
+```
+
+Before calling a change done, format and check it (the code style rules are in `CLAUDE.md`):
+
+```bash
+npm run format         # Prettier
+npm run format:check   # what CI-style checks would run
+node --check app.js && node --check build.js
 ```
 
 The finished site is in `dist/`. Serve that folder with any static file server to preview it.
